@@ -155,7 +155,10 @@ export function titleCase(
           }
         }
 
-        value = upperAt(value, wordIndex, locale);
+        // Earlier uppercase mappings can expand (e.g. ß -> SS),
+        // but wordIndex still refers to the original token.
+        const offset = value.length - token.length;
+        value = upperAt(value, wordIndex + offset, locale);
       }
 
       result += value;

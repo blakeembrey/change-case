@@ -22,6 +22,8 @@ const TEST_CASES: [string, string, Options?][] = [
   ["this sub-phrase is nice", "This Sub-Phrase Is Nice"],
   ["follow step-by-step instructions", "Follow Step-by-Step Instructions"],
   ["easy as one-two-three end", "Easy as One-Two-Three End"],
+  ["die ß-test", "Die SS-Test", { locale: "de" }],
+  ["a ﬃ-ligature-test", "A FFI-Ligature-Test", { locale: "en" }],
   ["start on-demand end", "Start On-Demand End"],
   ["start in-or-out end", "Start In-or-Out End"],
   ["start e-commerce end", "Start E-Commerce End"],
