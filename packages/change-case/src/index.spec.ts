@@ -397,6 +397,25 @@ describe("change case", () => {
     });
   }
 
+  describe("prefix and suffix characters", () => {
+    it("matches whole supplementary characters", () => {
+      expect(
+        snakeCase("💡myType🔬", {
+          prefixCharacters: "💡",
+          suffixCharacters: "🔬",
+        }),
+      ).toBe("💡my_type🔬");
+    });
+
+    it("ignores a prefix that shares only its leading surrogate", () => {
+      expect(snakeCase("💬myType", { prefixCharacters: "💡" })).toBe("my_type");
+    });
+
+    it("ignores a suffix that shares only its trailing surrogate", () => {
+      expect(snakeCase("myType💬", { suffixCharacters: "🢬" })).toBe("my_type");
+    });
+  });
+
   describe("split", () => {
     it("should split an empty string", () => {
       expect(split("")).toEqual([]);

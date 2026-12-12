@@ -260,15 +260,20 @@ function splitPrefixSuffix(
   let prefixIndex = 0;
   let suffixIndex = input.length;
 
-  while (prefixIndex < input.length) {
-    const char = input.charAt(prefixIndex);
-    if (!prefixCharacters.includes(char)) break;
-    prefixIndex++;
+  if (prefixCharacters) {
+    for (const char of input) {
+      if (!prefixCharacters.includes(char)) break;
+      prefixIndex += char.length;
+    }
   }
 
-  while (suffixIndex > prefixIndex) {
-    const index = suffixIndex - 1;
-    const char = input.charAt(index);
+  while (suffixCharacters && suffixIndex > prefixIndex) {
+    let index = suffixIndex - 1;
+    // Include the leading surrogate when the last character is a pair.
+    if (index > prefixIndex && (input.codePointAt(index - 1) ?? 0) > 0xffff) {
+      index--;
+    }
+    const char = input.slice(index, suffixIndex);
     if (!suffixCharacters.includes(char)) break;
     suffixIndex = index;
   }
