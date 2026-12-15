@@ -232,7 +232,15 @@ function capitalCaseTransformFactory(
   lower: (input: string) => string,
   upper: (input: string) => string,
 ) {
-  return (word: string) => `${upper(word[0])}${lower(word.slice(1))}`;
+  return (word: string) => {
+    const first = firstCodePoint(word);
+    return `${upper(first)}${lower(word.slice(first.length))}`;
+  };
+}
+
+function firstCodePoint(word: string) {
+  const codePoint = word.codePointAt(0);
+  return codePoint === undefined ? "" : String.fromCodePoint(codePoint);
 }
 
 function pascalCaseTransformFactory(
@@ -240,10 +248,10 @@ function pascalCaseTransformFactory(
   upper: (input: string) => string,
 ) {
   return (word: string, index: number) => {
-    const char0 = word[0];
+    const char0 = firstCodePoint(word);
     const initial =
       index > 0 && char0 >= "0" && char0 <= "9" ? "_" + char0 : upper(char0);
-    return initial + lower(word.slice(1));
+    return initial + lower(word.slice(char0.length));
   };
 }
 
