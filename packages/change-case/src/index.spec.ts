@@ -415,4 +415,13 @@ describe("change case", () => {
       );
     });
   });
+
+  describe("astral plane letters", () => {
+    it("should capitalise the first code point", () => {
+      // Deseret small letter long i (U+10428) uppercases to U+10400.
+      expect(capitalCase("\u{10428}abc")).toEqual("\u{10400}abc");
+      expect(pascalCase("\u{10428}abc")).toEqual("\u{10400}abc");
+      expect(sentenceCase("\u{10428}abc def")).toEqual("\u{10400}abc def");
+    });
+  });
 });
