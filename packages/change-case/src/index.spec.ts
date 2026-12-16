@@ -403,6 +403,37 @@ describe("change case", () => {
     });
   });
 
+  describe("decimal digits", () => {
+    it.each(["12", "١٢", "१२", "𝟙𝟚", "１２"])(
+      "preserves %s in conversions",
+      (digits) => {
+        expect(split(`part${digits}Name`)).toEqual([`part${digits}`, "Name"]);
+        expect(kebabCase(`edition ${digits}`)).toBe(`edition-${digits}`);
+        expect(camelCase(`edition ${digits}`)).toBe(`edition_${digits}`);
+        expect(pascalCase(`edition ${digits}`)).toBe(`Edition_${digits}`);
+        expect(
+          pascalCase(`edition ${digits}`, { mergeAmbiguousCharacters: true }),
+        ).toBe(`Edition${digits}`);
+      },
+    );
+
+    it.each(["12", "١٢", "१२", "𝟙𝟚", "１２"])(
+      "separates %s from letters",
+      (digits) => {
+        expect(splitSeparateNumbers(`chapter${digits}notes`)).toEqual([
+          "chapter",
+          digits,
+          "notes",
+        ]);
+        expect(splitSeparateNumbers(`نسخة${digits}أحدث`)).toEqual([
+          "نسخة",
+          digits,
+          "أحدث",
+        ]);
+      },
+    );
+  });
+
   describe("pascal case merge option", () => {
     it("should merge numbers", () => {
       const input = "version 1.2.10";
