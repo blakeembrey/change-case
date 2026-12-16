@@ -1,12 +1,12 @@
 // Regexps involved with splitting words in various case formats.
-const SPLIT_LOWER_UPPER_RE = /([\p{Ll}\d])(\p{Lu})/gu;
+const SPLIT_LOWER_UPPER_RE = /([\p{Ll}\p{Nd}])(\p{Lu})/gu;
 const SPLIT_UPPER_UPPER_RE = /(\p{Lu})([\p{Lu}][\p{Ll}])/gu;
 
 // Used to iterate over the initial split result and separate numbers.
-const SPLIT_SEPARATE_NUMBER_RE = /(\d)\p{Ll}|(\p{L})\d/u;
+const SPLIT_SEPARATE_NUMBER_RE = /(\p{Nd})\p{L}|(\p{L})\p{Nd}/u;
 
 // Regexp involved with stripping non-word characters from the result.
-const DEFAULT_STRIP_REGEXP = /[^\p{L}\d]+/giu;
+const DEFAULT_STRIP_REGEXP = /[^\p{L}\p{Nd}]+/giu;
 
 // The replacement value for splits.
 const SPLIT_REPLACE_VALUE = "$1\0$2";
@@ -242,7 +242,7 @@ function pascalCaseTransformFactory(
   return (word: string, index: number) => {
     const char0 = word[0];
     const initial =
-      index > 0 && char0 >= "0" && char0 <= "9" ? "_" + char0 : upper(char0);
+      index > 0 && /^\p{Nd}/u.test(word) ? "_" + char0 : upper(char0);
     return initial + lower(word.slice(1));
   };
 }
