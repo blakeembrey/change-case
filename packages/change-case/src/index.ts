@@ -155,7 +155,7 @@ function splitConstantCase(value: string) {
   return value
     .split(DEFAULT_STRIP_REGEXP)
     .filter(Boolean)
-    .flatMap((word) => (/\p{Ll}/u.test(word) ? split(word) : word));
+    .flatMap((word) => (word === word.toUpperCase() ? word : split(word)));
 }
 
 /**

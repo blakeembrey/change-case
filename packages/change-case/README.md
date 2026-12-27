@@ -39,7 +39,7 @@ All methods accept an `options` object as the second argument:
 
 - `delimiter?: string` The character to use between words. Default depends on method, e.g. `_` in snake case.
 - `locale?: string[] | string | false` Lower/upper according to specified locale, defaults to host environment. Set to `false` to disable.
-- `split?: (value: string) => string[]` A function to define how the input is split into words. Defaults to `split`, except that `constantCase` keeps digit-letter sequences in uppercase words intact so that `3D_MODEL` stays `3D_MODEL`. Pass `{ split }` explicitly to produce `3_D_MODEL`.
+- `split?: (value: string) => string[]` A function to define how the input is split into words. Defaults to `split`, except that `constantCase` keeps digit-letter sequences in uppercase words intact so that `3D_MODEL` stays `3D_MODEL`. Pass `{ split }` explicitly to produce `3_D_MODEL`. The object key converter retains its original splitting behavior to avoid merging previously distinct keys.
 - `prefixCharacters?: string` Retain at the beginning of the string. Defaults to `""`. Example: use `"_"` to keep the underscores in `__typename`.
 - `suffixCharacters?: string` Retain at the end of the string. Defaults to `""`. Example: use `"_"` to keep the underscore in `type_`.
 

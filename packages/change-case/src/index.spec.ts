@@ -405,6 +405,7 @@ describe("change case", () => {
       ["3D model", "3D_MODEL"],
       ["3D V1Test", "3D_V1_TEST"],
       ["α2β", "Α2Β"],
+      ["a1bĸ", "A1Bĸ"],
       ["V1Test", "V1_TEST"],
       ["parse2JSON", "PARSE2_JSON"],
     ])(
