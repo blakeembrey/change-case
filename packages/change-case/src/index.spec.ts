@@ -397,6 +397,19 @@ describe("change case", () => {
     });
   }
 
+  it("keeps the preceding letter in context when lowercasing Greek sigma", () => {
+    const options = { locale: "el" };
+
+    expect(capitalCase("ΟΣ ος ΟΣΑ", options)).toEqual("Ος Ος Οσα");
+    expect(sentenceCase("ΟΣ", options)).toEqual("Ος");
+    expect(pascalCase("ΟΣ", options)).toEqual("Ος");
+    expect(camelCase("foo ΟΣ", options)).toEqual("fooΟς");
+  });
+
+  it("accounts for the first letter expanding when lowercased", () => {
+    expect(capitalCase("İΣ", { locale: false })).toEqual("İς");
+  });
+
   describe("split", () => {
     it("should split an empty string", () => {
       expect(split("")).toEqual([]);
