@@ -397,6 +397,43 @@ describe("change case", () => {
     });
   }
 
+  describe("constant case", () => {
+    it.each([
+      ["foo123bar", "FOO123BAR"],
+      ["a1b2c3", "A1B2C3"],
+      ["3dModel", "3D_MODEL"],
+      ["3D model", "3D_MODEL"],
+      ["3D V1Test", "3D_V1_TEST"],
+      ["α2β", "Α2Β"],
+      ["V1Test", "V1_TEST"],
+      ["parse2JSON", "PARSE2_JSON"],
+    ])(
+      "keeps the same digit boundaries when converting %s twice",
+      (input, expected) => {
+        expect(constantCase(input)).toBe(expected);
+        expect(constantCase(expected)).toBe(expected);
+      },
+    );
+
+    it("respects delimiters, prefixes and suffixes", () => {
+      const options = {
+        delimiter: "-",
+        prefixCharacters: "$",
+        suffixCharacters: "_",
+      };
+      expect(constantCase("$3d-model_", options)).toBe("$3D-MODEL_");
+      expect(constantCase("$3D-MODEL_", options)).toBe("$3D-MODEL_");
+    });
+
+    it("honors explicit splitters and number separation", () => {
+      expect(constantCase("A1B", { split })).toBe("A1_B");
+      expect(constantCase("A1B", { split: splitSeparateNumbers })).toBe(
+        "A_1_B",
+      );
+      expect(constantCase("A1B", { separateNumbers: true })).toBe("A_1_B");
+    });
+  });
+
   describe("split", () => {
     it("should split an empty string", () => {
       expect(split("")).toEqual([]);
