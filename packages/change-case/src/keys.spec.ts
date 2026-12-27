@@ -66,6 +66,14 @@ const TEST_CASES: TestCase[] = [
 ];
 
 describe("change keys", () => {
+  it("preserves inherited prefix options when converting keys", () => {
+    const options = Object.create({ prefixCharacters: "$" });
+    expect(constantCase({ $foo: 1, foo: 2 }, 1, options)).toEqual({
+      $FOO: 1,
+      FOO: 2,
+    });
+  });
+
   it("preserves distinct digit-letter keys in constant case", () => {
     expect(constantCase({ A1B: 1, a1b: 2 })).toEqual({ A1_B: 1, A1B: 2 });
     expect(constantCase({ a1b: 1 }, 1, { separateNumbers: true })).toEqual({
