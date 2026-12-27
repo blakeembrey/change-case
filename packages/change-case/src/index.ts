@@ -149,11 +149,24 @@ export function capitalCase(input: string, options?: Options) {
   );
 }
 
+function splitConstantCase(value: string) {
+  // Uppercasing "3d" or "foo2bar" must not create new word boundaries.
+  if (!/\d\p{Lu}/u.test(value)) return split(value);
+  return value
+    .split(DEFAULT_STRIP_REGEXP)
+    .filter(Boolean)
+    .flatMap((word) => (word === word.toUpperCase() ? word : split(word)));
+}
+
 /**
  * Convert a string to constant case (`FOO_BAR`).
  */
 export function constantCase(input: string, options?: Options) {
-  const [prefix, words, suffix] = splitPrefixSuffix(input, options);
+  const [prefix, words, suffix] = splitPrefixSuffix(
+    input,
+    options,
+    splitConstantCase,
+  );
   return (
     prefix +
     words.map(upperFactory(options?.locale)).join(options?.delimiter ?? "_") +
@@ -250,9 +263,11 @@ function pascalCaseTransformFactory(
 function splitPrefixSuffix(
   input: string,
   options: Options = {},
+  defaultSplit = split,
 ): [string, string[], string] {
   const splitFn =
-    options.split ?? (options.separateNumbers ? splitSeparateNumbers : split);
+    options.split ??
+    (options.separateNumbers ? splitSeparateNumbers : defaultSplit);
   const prefixCharacters =
     options.prefixCharacters ?? DEFAULT_PREFIX_SUFFIX_CHARACTERS;
   const suffixCharacters =

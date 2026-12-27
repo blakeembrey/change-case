@@ -38,7 +38,20 @@ export const camelCase = changeKeysFactory<changeCase.PascalCaseOptions>(
   changeCase.camelCase,
 );
 export const capitalCase = changeKeysFactory(changeCase.capitalCase);
-export const constantCase = changeKeysFactory(changeCase.constantCase);
+// Keep the existing key mapping: changing it can merge distinct properties.
+export const constantCase = changeKeysFactory((input, options) =>
+  changeCase.constantCase(input, {
+    delimiter: options?.delimiter,
+    locale: options?.locale,
+    prefixCharacters: options?.prefixCharacters,
+    suffixCharacters: options?.suffixCharacters,
+    split:
+      options?.split ??
+      (options?.separateNumbers
+        ? changeCase.splitSeparateNumbers
+        : changeCase.split),
+  }),
+);
 export const dotCase = changeKeysFactory(changeCase.dotCase);
 export const trainCase = changeKeysFactory(changeCase.trainCase);
 export const noCase = changeKeysFactory(changeCase.noCase);
