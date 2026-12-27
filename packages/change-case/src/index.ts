@@ -228,11 +228,18 @@ function upperFactory(locale: Locale): (input: string) => string {
     : (input: string) => input.toLocaleUpperCase(locale);
 }
 
+function lowerRest(word: string, lower: (input: string) => string) {
+  // Greek sigma needs the preceding letter to determine its final form.
+  // The lowercase mapping of that letter can span multiple characters.
+  if (word[1] === "Σ") return lower(word).slice(lower(word[0]).length);
+  return lower(word.slice(1));
+}
+
 function capitalCaseTransformFactory(
   lower: (input: string) => string,
   upper: (input: string) => string,
 ) {
-  return (word: string) => `${upper(word[0])}${lower(word.slice(1))}`;
+  return (word: string) => `${upper(word[0])}${lowerRest(word, lower)}`;
 }
 
 function pascalCaseTransformFactory(
@@ -243,7 +250,7 @@ function pascalCaseTransformFactory(
     const char0 = word[0];
     const initial =
       index > 0 && char0 >= "0" && char0 <= "9" ? "_" + char0 : upper(char0);
-    return initial + lower(word.slice(1));
+    return initial + lowerRest(word, lower);
   };
 }
 
