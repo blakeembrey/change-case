@@ -232,18 +232,28 @@ function capitalCaseTransformFactory(
   lower: (input: string) => string,
   upper: (input: string) => string,
 ) {
-  return (word: string) => `${upper(word[0])}${lower(word.slice(1))}`;
+  return (word: string) => {
+    const initial = word[0];
+    const rest = word.slice(1);
+    // Keep context for an uppercase letter like Σ, but don't let lowercasing
+    // the initial add or remove combining marks retained by a custom split.
+    const tail = /^\p{Lu}/u.test(rest)
+      ? lower(word).slice(lower(initial).length)
+      : lower(rest);
+    return upper(initial) + tail;
+  };
 }
 
 function pascalCaseTransformFactory(
   lower: (input: string) => string,
   upper: (input: string) => string,
 ) {
+  const capitalize = capitalCaseTransformFactory(lower, upper);
   return (word: string, index: number) => {
     const char0 = word[0];
-    const initial =
-      index > 0 && char0 >= "0" && char0 <= "9" ? "_" + char0 : upper(char0);
-    return initial + lower(word.slice(1));
+    return index > 0 && char0 >= "0" && char0 <= "9"
+      ? "_" + lower(word)
+      : capitalize(word);
   };
 }
 

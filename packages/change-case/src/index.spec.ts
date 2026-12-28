@@ -403,6 +403,36 @@ describe("change case", () => {
     });
   });
 
+  describe("word capitalization", () => {
+    const options = { locale: "el" };
+
+    it("should distinguish final and medial Greek sigma", () => {
+      expect(split("ΟΣ")).toEqual(["ΟΣ"]);
+      expect(capitalCase("ΟΣ", options)).toEqual("Ος");
+      expect(capitalCase("ος", options)).toEqual("Ος");
+      expect(capitalCase("ΟΣΑ", options)).toEqual("Οσα");
+      expect(capitalCase("ΟΣ", { locale: false })).toEqual("Ος");
+    });
+
+    it("should preserve final sigma in other capitalized words", () => {
+      expect(pascalCase("ΟΣ", options)).toEqual("Ος");
+      expect(camelCase("test ΟΣ", options)).toEqual("testΟς");
+      expect(sentenceCase("ΟΣ ΟΣ", options)).toEqual("Ος ος");
+    });
+
+    it("should handle initials that expand when lowercased", () => {
+      expect(capitalCase("İΣ", { locale: false })).toEqual("İς");
+    });
+
+    it.each([
+      ["tr", "I\u0307"],
+      ["lt", "I\u0301"],
+    ])("should preserve combining marks in %s", (locale, word) => {
+      const split = (value: string) => [value];
+      expect(capitalCase(word, { locale, split })).toEqual(word);
+    });
+  });
+
   describe("pascal case merge option", () => {
     it("should merge numbers", () => {
       const input = "version 1.2.10";
